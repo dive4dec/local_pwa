@@ -65,7 +65,9 @@ class hook_listener {
         $swenabled = !($swenabled === 0 || $swenabled === '0');
 
         $manifesturl = $basepath . '/local/pwa/manifest.php';
-        $iconurl     = $basepath . '/local/pwa/icon-192.png';
+        // Browser tab + iOS home-screen icons also track the site logo via
+        // the same logo.php endpoint (falls back to the bundled icons).
+        $iconurl     = $basepath . '/local/pwa/logo.php?size=192';
         $swurl       = $basepath . '/sw.js';
 
         $html = '<meta name="theme-color" content="' . $themecolor . '">' . "\n";

@@ -41,10 +41,16 @@ if ($themecolor === false || $themecolor === '') {
     $themecolor = '#00205b'; // CityU blue.
 }
 
-// Absolute icon URLs (must be absolute in a manifest).
-$icon192    = "$base/local/pwa/icon-192.png";
-$icon512    = "$base/local/pwa/icon-512.png";
-$iconMask   = "$base/local/pwa/icon-512-maskable.png";
+// Absolute icon URLs (must be absolute in a manifest). All icon entries are
+// served by logo.php, which streams the compact site logo (Site admin →
+// Appearance → Logos and styles) resized to the requested size, falling back
+// to the bundled plugin icons when no logo is uploaded or the admin switch
+// is off. This one endpoint therefore keeps the manifest's icon list static
+// while still letting the installed app icon track the site branding.
+$iconurl = "$base/local/pwa/logo.php";
+$icon192    = $iconurl . "?size=192";
+$icon512    = $iconurl . "?size=512";
+$iconMask   = $iconurl . "?size=512&maskable=1";
 
 $manifest = [
     'id'            => $base . '/',

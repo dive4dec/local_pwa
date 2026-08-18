@@ -40,5 +40,12 @@ if (has_capability('moodle/site:config', context_system::instance())) {
         PARAM_TEXT
     ));
 
+    $settings->add(new admin_setting_configcheckbox(
+        'local_pwa/sitelogo',
+        get_string('setting_sitelogo', 'local_pwa'),
+        get_string('setting_sitelogo_desc', 'local_pwa'),
+        1
+    ));
+
     $ADMIN->add('localplugins', $settings);
 }

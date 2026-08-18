@@ -22,3 +22,6 @@ $string['setting_swenabled_desc'] = 'Register a service worker that caches Moodl
 
 $string['setting_themecolor'] = 'Theme color';
 $string['setting_themecolor_desc'] = 'Hex color for the app status bar and splash (e.g. #00205b). Leave blank for CityU blue.';
+
+$string['setting_sitelogo'] = 'Use the site logo as the app icon';
+$string['setting_sitelogo_desc'] = 'Use the "Compact site logo" uploaded under Site administration → Appearance → Logos and styles as the PWA icon, tab icon and iOS home-screen icon. The logo is resized (and, for the maskable app icon, contained in the 80% safe zone) automatically. If no logo is uploaded, it is not a readable image, or this switch is off, the built-in plugin icons are used instead. (The wide "Site logo" banner and the small "Favicon" are not used for the app icon because they are not square.)';
