@@ -1,0 +1,6 @@
+# Python (icon generator)
+__pycache__/
+*.pyc
+# OS / editor
+.DS_Store
+*~
