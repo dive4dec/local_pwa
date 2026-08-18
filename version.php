@@ -10,8 +10,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component   = 'local_pwa';
-$plugin->release     = '0.1.1';
-$plugin->version     = 2026081900;
+$plugin->release     = '0.1.2';
+$plugin->version     = 2026081901;
 $plugin->requires    = 2023111300; // Moodle 4.3+ (modern output hooks API)
 $plugin->maturity    = MATURITY_BETA;
 $plugin->supported   = [4, 5];

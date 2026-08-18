@@ -64,19 +64,47 @@ function pwa_rgb_from_hex(string $hex): array {
 /**
  * Load the uploaded compact site logo as a GD image, or null if none.
  *
- * The cmid is stored under component 'core_admin', name 'logocompact'
- * (verified against the live Moodle 5.2 admin_setting_configstoredfile
- * definition in admin/settings/appearance.php). The copied file lives in
- * component 'core', filearea 'logocompact', context system, filepath '/'.
+ * The setting is admin_setting_configstoredfile('core_admin/logocompact', ...).
+ * Its config value is NOT a cmid — it is the stored file's path, a
+ * leading-slash string such as '/ceq_hybrid_frame_128.png'. The file itself
+ * lives in filearea 'logocompact', context system, itemid 0, filepath '/'.
+ *
+ * In this build (verified against the live mdl_files table) the file is
+ * stored under component 'core_admin' (the plugin segment of the setting
+ * name), though some Moodle builds store it under 'core'. We try 'core_admin'
+ * first, then 'core', so it resolves on either.
+ *
+ * (A plain numeric cmid value is also accepted, for robustness against a
+ * build that stores the id instead of the path.)
  *
  * @return \GdImage|null
  */
 function pwa_load_sitelogo() {
-    $cmid = get_config('core_admin', 'logocompact');
-    if ($cmid === false || $cmid === '' || (int)$cmid <= 0) {
+    $value = get_config('core_admin', 'logocompact');
+    if ($value === false || $value === '') {
         return null;
     }
-    $file = get_file_storage()->get_file_by_id((int)$cmid);
+    $ctxid = context_system::instance()->id;
+    $file = null;
+    if (is_string($value) && $value !== '' && ctype_digit(ltrim($value, '-')) && (int)$value > 0) {
+        // Numeric cmid form.
+        $file = get_file_storage()->get_file_by_id((int)$value);
+    } else {
+        // Filename path form: '/[subdir/...]filename.ext'.
+        if (is_string($value)) {
+            $segments = array_values(array_filter(explode('/', $value), fn($s) => $s !== ''));
+            if (!empty($segments)) {
+                $filename = array_pop($segments);
+                $filepath = $segments === [] ? '/' : '/' . implode('/', $segments) . '/';
+                foreach (['core_admin', 'core'] as $component) {
+                    $file = get_file_storage()->get_file($ctxid, $component, 'logocompact', 0, $filepath, $filename);
+                    if ($file) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
     if (!$file) {
         return null;
     }

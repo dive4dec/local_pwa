@@ -5,6 +5,23 @@ All notable changes to the `local_pwa` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] — 2026-08-19
+
+### Fixed
+- **Site logo not being used — the compact logo was always replaced by the
+  bundled icon.** The `core_admin/logocompact` config value is the stored
+  file's *path* (a string like `/ceq_hybrid_frame_128.png`), **not** a cmid.
+  The previous `logo.php` cast that string to an int (`(int)'/ceq...png'` → 0)
+  and never resolved the file, so it silently fell back to the bundled icon.
+  The resolver now parses the stored path and looks the file up by
+  filearea + filename.
+- **Wrong file component.** In this Moodle build the compact logo is stored
+  under component **`core_admin`** (the plugin segment of the setting name),
+  not `core`. `logo.php` now tries `core_admin` first, then `core`, so it
+  resolves the uploaded logo on either convention. (Verified against the
+  live `mdl_files` table: the UI upload lands in
+  `core_admin/logocompact`, itemid 0, filepath `/`.)
+
 ## [0.1.1] — 2026-08-19
 
 ### Added

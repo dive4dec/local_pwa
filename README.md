@@ -53,6 +53,14 @@ Sizing behaviour of `logo.php`:
   when set, otherwise white), so Android can apply its own masking without
   clipping the logo.
 
+How the logo file is located: the `core_admin/logocompact` setting stores the
+file's **path** (e.g. `/ceq_hybrid_frame_128.png`), not a cmid. `logo.php`
+parses that path and resolves the file by filearea + filename. In this
+Moodle build the file lives under component **`core_admin`** (the plugin
+segment of the setting name); some builds store it under `core`, so the
+resolver tries `core_admin` first then `core`. A plain numeric cmid value is
+also accepted, for robustness.
+
 ## Why `logo.php` and not a direct `pluginfile.php` link
 
 The manifest and the icon `<link>` tags must be reachable **without a login
